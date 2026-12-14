@@ -1,0 +1,74 @@
+FRIENDSPAD CONFIGURATOR 1.56   /   FIRMWARE 1.53   /   PCB5
+
+PROGRAM THE XIAO FROM THE HTML
+
+1. Open FriendsPad.html in desktop Chrome or Edge. For Firefox flashing,
+   open Open-FriendsPad-Firefox.cmd from the extracted full kit or from
+   the Windows flash kit downloaded in the HTML's Firmware tab. Keep
+   the launcher window open while flashing.
+2. Disconnect other XIAOs and close any serial monitor. In Firmware,
+   choose Restart into DFU when the XIAO serial port is available. If the
+   restart does not show a bootloader, hold BOOT while plugging in the
+   target XIAO with a USB-C data cable, then release BOOT.
+3. Open Firmware, choose XIAO bootloader and select XIAO RA4M1 DFU.
+   Check the board identity, then choose Write and verify.
+4. Wait for the readback check and restart request. Click Connect pad when
+   the serial port returns. If the pad stays in DFU mode, unplug the cable
+   and reconnect it with BOOT released, then click Connect pad.
+
+Windows USB access
+The bootloader may need WinUSB bound once. Check for hardware ID
+USB\VID_2886&PID_8049 in Device Manager. If needed, use Zadig to attach
+WinUSB to that exact DFU device. Keep the runtime PID 0049 on its current
+serial driver. Zadig and Seeed’s guide are linked in the Firmware tab.
+On Linux, grant your normal user access to the bootloader USB ID.
+
+Portable Windows helper
+Download and extract the Windows flash kit. Flash-FriendsPad.cmd checks the
+binary and either uses a verified local dfu-util or offers to download the
+standalone 571 KB utility. It does not require Arduino IDE. The same Windows
+USB driver requirement applies. Run Flash-FriendsPad.cmd --check from a
+terminal for a read-only device and checksum check.
+
+Firefox launcher
+Open-FriendsPad-Firefox.cmd uses your installed Node.js 22 or later, or
+offers a pinned portable Node.js executable for Windows x64 or arm64.
+The DFU utility is also downloaded separately if needed. No Arduino IDE
+installation is required. Firefox 151 or later can configure at runtime
+with Web Serial, including when FriendsPad.html is opened directly.
+
+CONFIGURE EACH ASSEMBLED PAD
+
+1. Connect the pad in desktop Chrome, Edge, or Firefox 151+. In Firefox,
+   grant the site-specific serial permission if prompted, then choose
+   the XIAO serial port. Keep the tab active during setup.
+2. Calibrate with the finished switches and keycaps installed. Release
+   both keys and click Capture rest. Hold both fully down, then click
+   Capture press. Repeat if you change switches or sensor height.
+3. Choose Profiles & backup to import a supplied case profile, or set
+   your own bindings and rapid trigger values. The supplied profiles
+   start Spiral and Vector with Z / X and Brutal with Space / Up.
+4. Check both inputs and their travel in Device test. Advanced keys
+   handles SOCD, layers, shortcuts, tap / hold and assigned actions.
+   Sequences & text stores small, optional scripts for physical keys.
+5. Save to pad, choose Play & disconnect, and release both keys. Replug
+   once to verify the settings persisted. The pad can play without the app.
+
+In Key parameters, choose Percent or fill in Total switch travel and choose
+Millimeters (full travel). Millimeters estimate depth from Hall calibration.
+Dial position may
+differ from PC volume because the dial sends relative steps. The XIAO has
+one built-in RGB LED. PCB5 uses a 128 x 64 monochrome OLED.
+
+To open the OLED menu, start with the knob at an end stop, plug in USB,
+then turn it to the other stop and back within six seconds. The OLED guides
+first-time calibration. After calibration, turn the knob to choose an item,
+press K2 to confirm, and press K1 to go back. Choose Save and play to keep
+changes. The menu pauses keyboard and volume output while it is open.
+For on-pad millimeter adjustments, choose a switch under Key tuning,
+enter Total travel, then select Millimeters under Tuning units.
+
+The password and authenticator vault exports an encrypted file separately
+from the keypad profile. If you arm a one-shot entry, use Play & disconnect,
+focus the intended field, then press the selected key. The pad clears the
+queued strokes after use, after expiry, or on USB disconnect.
